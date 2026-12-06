@@ -3,29 +3,35 @@
 ![PenchantManufacture-CJK プレビュー（曜日配色・かな・カタカナ・半角カナの工業デカール）](docs/previews/hero.png)
 
 **RadianN_kswg / ラジアン（柏木主税）による独自フォント PenchantManufacture** の
-**等幅・CJK（かな／カタカナ／漢字）対応版** を制作するリポジトリです。
+**CJK（かな／カタカナ／漢字）対応版** を制作するリポジトリです。
 本家 [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets)
 をサブモジュール `.EN-original/` として取り込み、その設計思想・命名規則・ビルドフロー・
-工業デカール作風をそのまま継承しつつ、**半角 7.5mm／全角 15.0mm の等幅グリフ**を追加します。
+工業デカール作風をそのまま継承しつつ、欧文と字形・ベースラインを揃えた
+**プロポーショナル（字ごとに送り幅を持つ）の和文グリフ**を追加します。
 
-想定用途は **ターミナルアプリ等へのソフトウェア埋め込み**（等幅フォント）と、
+想定用途は **アプリ・ドキュメント・Web へのフォント埋め込み**と、
 本家同様の **SNS カスタム絵文字**（Discord・Misskey）です。
 
 > **著作権者**: RadianN_kswg / ラジアン（柏木主税）
 > **ライセンス**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)（本家と同一・由来を問わず一律）
 > **状態**: **alpha**。収録字は五十音の一部にとどまり、収録字・グリフ形状・メトリクス以外の仕様は
-> 予告なく変わることがあります。等幅枠（496u / 992u）・縦メトリクス・フォント名は確定契約として固定です。
+> 予告なく変わることがあります。v0.3.0（2026-12-06、原本 v4.0.2）でプロポーショナル版
+> `PenchantManufacture CJK` を追加し、等幅版 `PenchantManufacture CJK Mono` は v0.2.0 で凍結しました。縦メトリクスは確定契約として固定です。
 > **リポジトリ**: `radiann-kswg/PenchantManufacture_ImageAssets-CJK`（2026-09-14 に
-> `PenchantManufacture-CJK` から改称。**製品名・フォント名・ローカルの作業フォルダ名は従来どおり**）
+> `PenchantManufacture-CJK` から改称。**製品名・ローカルの作業フォルダ名は従来どおり**）
 
-### 等幅フォント（OTF）
+### フォント（OTF）
 
-`dist/fonts/PenchantManufactureCJKMono-Regular.otf` — family **PenchantManufacture CJK Mono**、
-半角 496u／全角 992u の等幅 OpenType（CFF）フォント。欧文 409 字（本家の字形をそのまま複製）と
-CJK 73 字、`space`（半角）・U+3000（全角）を収録し、ターミナルでは半角 2 文字＝全角 1 文字に揃います。
-ローマ数字 Ⅲ〜ⅻ は全角なので、ターミナルの **East Asian Ambiguous width を「wide」** に設定して使います。
+`dist/fonts/PenchantManufactureCJK-Regular.otf` — family **PenchantManufacture CJK**、
+プロポーショナルの OpenType（CFF）フォント（v0.3.0）。欧文 409 字は本家の字形・送り幅・カーニングを
+そのまま複製し、CJK 80 字はインク幅の左右に 30u（約 0.45mm）の余白を足した送り幅を持ちます。
+かな・漢字の下端は欧文のベースラインに揃っています。U+3000（全角スペース）は 661u です。
 
-数字 `0` `⁰` `₀` には、斜線が縁から浮いた **numeral 形**の別字形も収録しています（v0.2.0）。
+`dist/fonts/PenchantManufactureCJKMono-Regular.otf` — family **PenchantManufacture CJK Mono**（v0.2.0、凍結）。
+半角 496u／全角 992u の等幅版で、旧原本から作った CJK 73 字のまま更新しません。ターミナル向けで、
+ローマ数字 Ⅲ〜ⅻ は全角なので **East Asian Ambiguous width を「wide」** に設定して使います。
+
+数字 `0` `⁰` `₀` には、斜線が縁から浮いた **numeral 形**の別字形も収録しています（v0.2.0〜）。
 OpenType の文体セット **`ss01`** を有効にすると 3 字とも切り換わります（既定は従来の字形のまま）。
 
 | 環境 | `ss01` の有効化 |
@@ -48,18 +54,17 @@ OpenType の文体セット **`ss01`** を有効にすると 3 字とも切り�
 
 ## 収録グリフ
 
-CJK グリフは Illustrator 原本（`_original-fonts/.develop/f-skt penchant-manufactuer-cjk_v4.alpha1.ai`）
-のアートボードから抽出します。欧文 409 字は本家 OTF（v4.0-release）から
-**等幅枠へ再配置**して同梱します。
+CJK グリフは Illustrator 原本（`_original-fonts/.develop/f-skt penchant-manufactuer-cjk_v4.0.2.ai`）
+のアートボードから抽出します。欧文 409 字は本家 OTF（v4.0-release）を**そのまま**同梱します。
 
-| カテゴリ         | 内容                                                              | 字数 | 枠   |
-| ---------------- | ----------------------------------------------------------------- | ---- | ---- |
-| ひらがな         | い う お け こ し た ち つ と に は へ ほ ま り ろ ん               | 18   | 全角 |
-| カタカナ         | ア イ ウ エ オ ケ コ サ シ タ チ ツ テ ト ナ ニ ハ ヘ ホ マ リ ロ ン | 23   | 全角 |
-| 半角カタカナ     | ｱ ｲ ｳ ｴ ｵ ｹ ｺ ｻ ｼ ﾀ ﾁ ﾂ ﾃ ﾄ ﾅ ﾆ ﾊ ﾍ ﾎ ﾏ ﾘ ﾛ ﾝ（U+FF71〜）          | 23   | 半角 |
-| 漢字             | 日 月 火 水 木 金 土（曜日）／ 全 年                                | 9    | 全角 |
-| 欧文（本家由来） | ASCII・ラテン拡張・ギリシャ・キリル・数学記号・ローマ数字ほか        | 409  | 半角（ローマ数字 Ⅲ〜ⅻ の 16 字のみ全角） |
-| 別字形（本家由来） | 数字 `0` `⁰` `₀` の numeral 形（等幅 OTF では `ss01` で切り換え）   | 3    | 半角 |
+| カテゴリ         | 内容                                                              | 字数 |
+| ---------------- | ----------------------------------------------------------------- | ---- |
+| ひらがな         | あ い う お か き け こ さ し た ち つ と に は へ ほ ま り る ろ ん | 23   |
+| カタカナ         | ア イ ウ エ オ カ ケ コ サ シ タ チ ツ テ ト ナ ニ ハ ヘ ホ マ リ ロ ン | 24   |
+| 半角カタカナ     | ｱ ｲ ｳ ｴ ｵ ｶ ｹ ｺ ｻ ｼ ﾀ ﾁ ﾂ ﾃ ﾄ ﾅ ﾆ ﾊ ﾍ ﾎ ﾏ ﾘ ﾛ ﾝ（U+FF71〜）        | 24   |
+| 漢字             | 日 月 火 水 木 金 土（曜日）／ 全 年                                | 9    |
+| 欧文（本家由来） | ASCII・ラテン拡張・ギリシャ・キリル・数学記号・ローマ数字ほか        | 409  |
+| 別字形（本家由来） | 数字 `0` `⁰` `₀` の numeral 形（OTF では `ss01` で切り換え）       | 3    |
 
 濁点・半濁点・や行・小書き（ぁ ゃ など）・和文括弧／約物は未収録です
 （計画は [docs/GLYPH_EXTENSION_PLAN.md](docs/GLYPH_EXTENSION_PLAN.md)）。
@@ -84,19 +89,17 @@ CJK グリフは Illustrator 原本（`_original-fonts/.develop/f-skt penchant-m
 8 個目以降のカテゴリ（麻雀牌・将棋駒・元号ほか）の候補は
 [docs/GLYPH_EXTENSION_PLAN.md](docs/GLYPH_EXTENSION_PLAN.md) §4-3 に未確定案として挙げています。
 
-### 等幅メトリクス契約
+### メトリクス契約
 
 | 項目     | 値                                                         |
 | -------- | ---------------------------------------------------------- |
 | 単位     | 1mm = 66.1u（capHeight 661u ＝ 欧文原本の大文字高 10mm）    |
-| 半角枠   | **496u**（7.50mm）                                          |
-| 全角枠   | **992u**（15.01mm）＝ 半角 × 2                              |
+| 欧文     | 本家の送り幅・カーニングをそのまま使う                      |
+| CJK      | 送り幅 = インク幅＋左右 **30u**（約 0.45mm）                 |
 | 縦帯     | 本家 OS/2 win 帯 **[−198, 793]**（991u）をそのまま継承       |
-| かな箱   | 上端 = capHeight 661u（行上端）、下端はインク高に従う（12〜13mm） |
+| かな・漢字 | 原本の行上端 = capHeight 661u、下端は欧文のベースライン（0u） |
 
-欧文の半角／全角判定は **インク幅**（≤ 496u → 半角）で行い、枠内では advance 箱を中央に置きます
-（`m w 4 # &` など advance が枠を僅かに超える字はインク中央）。
-詳細は [AGENTS.md](AGENTS.md)「等幅メトリクス契約」を参照してください。
+詳細は [AGENTS.md](AGENTS.md)「メトリクス契約」を参照してください。
 
 ---
 
@@ -106,16 +109,16 @@ CJK グリフは Illustrator 原本（`_original-fonts/.develop/f-skt penchant-m
 PenchantManufacture-CJK/
 ├── .EN-original/                     # 【サブモジュール】本家 PenchantManufacture_ImageAssets（読み取り専用）
 ├── src/
-│   └── glyphs/                       # 等幅グリフ SVG（欧文 409 ＋ 別字形 3 ＋ CJK 73、512 正方・配置フレーム付き）
+│   └── glyphs/                       # グリフ SVG（欧文 409 ＋ 別字形 3 ＋ CJK 80、512 正方・配置フレーム付き）
 ├── dist/
-│   ├── fonts/                        # 等幅 OTF: PenchantManufactureCJKMono-Regular.otf（build_font.py が生成）
+│   ├── fonts/                        # OTF: PenchantManufactureCJK-Regular.otf（build_font.py が生成）／ 等幅版 CJKMono（凍結）
 │   ├── glyphs_decal/{variant}/       # CJK 工業デカール 幅可変PNG（Misskey向け・マスター）
 │   └── glyphs_decal_square/{variant}/ # CJK 工業デカール 正方形PNG（Discord向け）
 ├── scripts/
 │   ├── build_cjk.py                  # 一括ビルド（latin → cjk → font → decal → weekday → previews）
-│   ├── build_font.py                 # 等幅 OTF の生成と検証（本家 CFF 複製 ＋ CJK SVG → skia-pathops）
-│   ├── metrics.py                    # 等幅メトリクス契約の定数（SVG 抽出と OTF 生成が共用）
-│   ├── extract_ai_glyphs.py          # Illustrator 原本 → 等幅 SVG（五十音グリッド GRID が SSOT）
+│   ├── build_font.py                 # OTF の生成と検証（本家 CFF 複製 ＋ CJK SVG → skia-pathops）
+│   ├── metrics.py                    # メトリクス契約の定数（SVG 抽出と OTF 生成が共用）
+│   ├── extract_ai_glyphs.py          # Illustrator 原本 → SVG（五十音グリッド GRID が SSOT）
 │   ├── build_previews_cjk.py         # README 用プレビュー画像
 │   ├── extract_dice_dxf.py           # 旧経路: Fusion 360 f3d → DXF（代替・温存）
 │   └── fusion/                       # 旧経路: Fusion 360 用スクリプト（代替・温存）
@@ -174,13 +177,13 @@ export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
 以下のコマンド例は Windows 表記です。macOS では `py -3.14` を venv の `python`（例: `../.venv/bin/python`）に読み替えます。
 
 ```bash
-# 全ステップ一括: 欧文 OTF → 等幅 SVG、.ai → CJK SVG、等幅 OTF、CJK デカール PNG、曜日配色、プレビュー
+# 全ステップ一括: 欧文 OTF → SVG、.ai → CJK SVG、OTF、CJK デカール PNG、曜日配色、プレビュー
 py -3.14 scripts/build_cjk.py
 
-# SVG と等幅 OTF だけ更新（PNG を生成しない）
+# SVG と OTF だけ更新（PNG を生成しない）
 py -3.14 scripts/build_cjk.py --no-decal
 
-# 等幅 OTF だけ生成・検証（libcairo 不要）／ TTF も出力
+# OTF だけ生成・検証（libcairo 不要）／ TTF も出力
 py -3.14 scripts/build_font.py
 py -3.14 scripts/build_font.py --ttf
 
@@ -194,7 +197,7 @@ OTF は `head` の日時を固定しているので、字形を変えなけれ�
 
 ### SNS カスタム絵文字の登録
 
-- **Misskey**: `dist/glyphs_decal/{variant}/*_128.png`（幅可変。半角カナは半角幅、かな・漢字は全角幅）
+- **Misskey**: `dist/glyphs_decal/{variant}/*_128.png`（幅可変。字ごとの送り幅に従う）
 - **Discord**: `dist/glyphs_decal_square/{variant}/*_128.png`（正方形スロット向け）
 
 Misskey 一括インポート zip・文字列コンバーター（aiscript）の対応表は未整備です
@@ -206,10 +209,10 @@ Misskey 一括インポート zip・文字列コンバーター（aiscript）の
 
 | 項目                | 仕様                                                          |
 | ------------------- | ------------------------------------------------------------- |
-| 等幅 OTF            | OpenType/CFF、unitsPerEm 1000、advance 496u / 992u、hhea・typo 660/−400、win 793/198、`post.isFixedPitch=1`、PANOSE proportion=monospaced、kern なし、GSUB は `ss01`（数字 0 の numeral 形）のみ |
-| グリフ SVG          | viewBox `0 0 512 512`、`<!-- frame x=.. y=.. -->` に等幅枠を埋め込み |
+| OTF                 | OpenType/CFF、unitsPerEm 1000、プロポーショナル、hhea・typo 660/−400、win 793/198、`post.isFixedPitch=0`、GPOS kern は本家のまま、GSUB は `ss01`（数字 0 の numeral 形）のみ |
+| グリフ SVG          | viewBox `0 0 512 512`、`<!-- frame x=.. y=.. -->` に送り幅を埋め込み |
 | CJK SVG の塗り      | `fill-rule="evenodd"`（原本の周り方に依存せず穴を再現）        |
-| デカール（Misskey） | 高さ 512 / 128 px・**幅可変**（半角 ≈ 1:2、全角 ≈ 1:1）        |
+| デカール（Misskey） | 高さ 512 / 128 px・**幅可変**（字ごとの送り幅）               |
 | デカール（Discord） | 512 / 128 px の**正方形**（中央寄せパディング）                |
 | 背景／色            | 透過（alpha）／ sRGB                                          |
 
@@ -226,7 +229,9 @@ Misskey 一括インポート zip・文字列コンバーター（aiscript）の
 2. **フェーズ2（完了・v0.1.0）** — 等幅 OTF の生成環境（`scripts/build_font.py`）。
    経緯と設計判断: [docs/HANDOFF_PHASE2.md](docs/HANDOFF_PHASE2.md)。
    v0.2.0（2026-11-16）で数字 `0` `⁰` `₀` の numeral 形を `ss01` として追加
-3. 収録字の拡充（濁点・半濁点・や行・小書き・和文括弧／約物）、Misskey zip・aiscript 対応表
+3. **v0.3.0（2026-12-06）** — 原本 v4.0.2 でプロポーショナル版 `PenchantManufacture CJK` を追加（等幅版 v0.2.0 は凍結）。
+   かな・漢字を欧文のベースラインに揃え、あ・か・き・さ・る・カ・ｶ の 7 字を追加
+4. 収録字の拡充（濁点・半濁点・や行・小書き・和文括弧／約物）、Misskey zip・aiscript 対応表
 
 ---
 
