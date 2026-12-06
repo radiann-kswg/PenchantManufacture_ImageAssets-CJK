@@ -15,8 +15,8 @@
 > **著作権者**: RadianN_kswg / ラジアン（柏木主税）
 > **ライセンス**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)（本家と同一・由来を問わず一律）
 > **状態**: **alpha**。収録字は五十音の一部にとどまり、収録字・グリフ形状・メトリクス以外の仕様は
-> 予告なく変わることがあります。v0.3.0（2026-12-06、原本 v4.0.2）で等幅を廃止し、フォント名を
-> `PenchantManufacture CJK` に改めました。縦メトリクスは確定契約として固定です。
+> 予告なく変わることがあります。v0.3.0（2026-12-06、原本 v4.0.2）でプロポーショナル版
+> `PenchantManufacture CJK` を追加し、等幅版 `PenchantManufacture CJK Mono` は v0.2.0 で凍結しました。縦メトリクスは確定契約として固定です。
 > **リポジトリ**: `radiann-kswg/PenchantManufacture_ImageAssets-CJK`（2026-09-14 に
 > `PenchantManufacture-CJK` から改称。**製品名・ローカルの作業フォルダ名は従来どおり**）
 
@@ -27,7 +27,9 @@
 そのまま複製し、CJK 80 字はインク幅の左右に 30u（約 0.45mm）の余白を足した送り幅を持ちます。
 かな・漢字の下端は欧文のベースラインに揃っています。U+3000（全角スペース）は 661u です。
 
-v0.2.0 までの等幅版 `PenchantManufacture CJK Mono`（半角 496u／全角 992u）は v0.3.0 で廃止しました。
+`dist/fonts/PenchantManufactureCJKMono-Regular.otf` — family **PenchantManufacture CJK Mono**（v0.2.0、凍結）。
+半角 496u／全角 992u の等幅版で、旧原本から作った CJK 73 字のまま更新しません。ターミナル向けで、
+ローマ数字 Ⅲ〜ⅻ は全角なので **East Asian Ambiguous width を「wide」** に設定して使います。
 
 数字 `0` `⁰` `₀` には、斜線が縁から浮いた **numeral 形**の別字形も収録しています（v0.2.0〜）。
 OpenType の文体セット **`ss01`** を有効にすると 3 字とも切り換わります（既定は従来の字形のまま）。
@@ -109,7 +111,7 @@ PenchantManufacture-CJK/
 ├── src/
 │   └── glyphs/                       # グリフ SVG（欧文 409 ＋ 別字形 3 ＋ CJK 80、512 正方・配置フレーム付き）
 ├── dist/
-│   ├── fonts/                        # OTF: PenchantManufactureCJK-Regular.otf（build_font.py が生成）
+│   ├── fonts/                        # OTF: PenchantManufactureCJK-Regular.otf（build_font.py が生成）／ 等幅版 CJKMono（凍結）
 │   ├── glyphs_decal/{variant}/       # CJK 工業デカール 幅可変PNG（Misskey向け・マスター）
 │   └── glyphs_decal_square/{variant}/ # CJK 工業デカール 正方形PNG（Discord向け）
 ├── scripts/
@@ -227,7 +229,7 @@ Misskey 一括インポート zip・文字列コンバーター（aiscript）の
 2. **フェーズ2（完了・v0.1.0）** — 等幅 OTF の生成環境（`scripts/build_font.py`）。
    経緯と設計判断: [docs/HANDOFF_PHASE2.md](docs/HANDOFF_PHASE2.md)。
    v0.2.0（2026-11-16）で数字 `0` `⁰` `₀` の numeral 形を `ss01` として追加
-3. **v0.3.0（2026-12-06）** — 原本 v4.0.2 で等幅を廃止し、プロポーショナル化（フォント名 `PenchantManufacture CJK`）。
+3. **v0.3.0（2026-12-06）** — 原本 v4.0.2 でプロポーショナル版 `PenchantManufacture CJK` を追加（等幅版 v0.2.0 は凍結）。
    かな・漢字を欧文のベースラインに揃え、あ・か・き・さ・る・カ・ｶ の 7 字を追加
 4. 収録字の拡充（濁点・半濁点・や行・小書き・和文括弧／約物）、Misskey zip・aiscript 対応表
 

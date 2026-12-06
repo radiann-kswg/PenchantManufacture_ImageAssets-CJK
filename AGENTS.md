@@ -22,7 +22,7 @@ PenchantManufacture-CJK リポジトリ固有指示の **唯一の正（SSOT）*
 - **ローカルの作業フォルダ名は `PenchantManufacture-CJK` のまま**にする
   （`scripts/fusion/` に残る絶対パスがこのフォルダ名を前提にしているため）。
 - **製品名としての `PenchantManufacture-CJK` は改称しない**。README の見出し・LICENSE の表題・
-  SVG の `<title>`・プレビューの表記は従来どおり（フォント名は v0.3.0 で `PenchantManufacture CJK Mono` から `PenchantManufacture CJK` へ改めた。「メトリクス契約」）。
+  SVG の `<title>`・プレビューの表記は従来どおり（フォント名は等幅版 `PenchantManufacture CJK Mono` v0.2.0（凍結）と、プロポーショナル版 `PenchantManufacture CJK` の 2 本。「メトリクス契約」）。
 - clone 済みのコンピュータでは `git remote set-url origin` を新 URL に更新する
   （GitHub 側のリダイレクトは残るが、明示的に付け替える）。
 
@@ -76,12 +76,13 @@ PenchantManufacture-CJK/
 │       └── f-skt penchant-manufactuer-cjk_v4.0.2.ai      ← CJK 作字原本（アートボード2）
 ├── src/glyphs/              ← グリフ SVG（欧文 409 字＋数字 `0` `⁰` `₀` の別字形 3 点 ＋ CJK。scripts/build_cjk.py が生成）
 ├── dist/
-│   ├── fonts/PenchantManufactureCJK-Regular.otf  ← プロポーショナル OTF（scripts/build_font.py が生成・検証）
+│   ├── fonts/PenchantManufactureCJK-Regular.otf      ← プロポーショナル OTF（scripts/build_font.py が生成・検証）
+│   ├── fonts/PenchantManufactureCJKMono-Regular.otf  ← 等幅 OTF v0.2.0（凍結。ビルドしない）
 │   ├── glyphs_decal/{sumi,rust,hazard,patina,nickel,weekday}/  ← CJK デカール PNG（幅可変）
 │   └── glyphs_decal_square/{同上}/                               ← 同・正方形（Discord）
 ├── docs/
 │   ├── previews/                 ← hero.png / glyphset.png（build_cjk.py が自動生成。dist 更新時に同じコミットへ）
-│   ├── HANDOFF_PHASE2.md         ← フェーズ2（等幅 OTF、v0.3.0 で廃止）の記録：当時の契約・決定事項・罠
+│   ├── HANDOFF_PHASE2.md         ← フェーズ2（等幅 OTF、v0.2.0 で凍結）の記録：当時の契約・決定事項・罠
 │   ├── GLYPH_EXTENSION_PLAN.md   ← 和文括弧・約物の制作計画（本家 B8 から移管）
 │   ├── WEEKDAY_COLORING_PLAN.md  ← 曜日漢字の配色（decal `weekday` バリアントの正）
 │   └── glyph_aliases.json        ← 本家 extract が生成（自動生成・手編集禁止）
@@ -118,8 +119,11 @@ v0.3.0 で上記に合わせて「メトリクス契約」と生成手順を改�
 
 ## メトリクス契約（2026-12-06 改定、v0.3.0）
 
-v0.2.0 までの等幅契約（半角 496u／全角 992u、フォント名 `PenchantManufacture CJK Mono`）は
-「作字仕様の変更」に従い廃止した。当時の経緯は `docs/HANDOFF_PHASE2.md`。
+v0.2.0 までの等幅契約（半角 496u／全角 992u）は「作字仕様の変更」に従い、今後の作字では使わない。
+等幅版 `dist/fonts/PenchantManufactureCJKMono-Regular.otf`（family `PenchantManufacture CJK Mono`、v0.2.0）は
+旧原本 `v4.alpha1` から作った版のまま**凍結**し、別フォントとして同梱を続ける（ビルドでは生成も上書きもしない。
+旧原本は手元に残っていないので再生成もできない）。当時の契約と経緯は `docs/HANDOFF_PHASE2.md`。
+以下はプロポーショナル版 `PenchantManufacture CJK` の契約。
 
 | 項目 | 値 | 根拠 |
 | --- | --- | --- |
@@ -264,6 +268,7 @@ py -3.14 scripts/build_cjk.py        # macOS: venv の python（例: ../.venv/bi
 - `_original-fonts/` 内ファイルの変更・削除
 - `src/glyphs/` `dist/` への直接ファイル配置（`scripts/build_cjk.py` / `build_font.py` 経由のみ）
 - CJK の送り幅規則（`metrics.SIDE_BEARING`）・win 帯・`GRID` の原点／ピッチを断りなく変えること（登録済み絵文字の再アップロードを招く）
+- 凍結した等幅 OTF（`PenchantManufactureCJKMono-Regular.otf`）の上書き・削除
 - フォント名（family / PS 名）・`unitsPerEm`・縦メトリクス・`ss01` の意味（数字 0 の numeral 形）を断りなく変えること
   （インストール済みフォントの差し替えや、利用側の feature 設定の修正を招く）
 - 「収録スコープ」の 7 カテゴリ外の字を `GRID` の行文字列へ足すこと
