@@ -3,6 +3,9 @@
 > 作成: 2026-09-10（フェーズ1 完了時点）。**2026-09-12 にフェーズ2 完了**（`scripts/build_font.py`、
 > `dist/fonts/PenchantManufactureCJKMono-Regular.otf` v0.1.0）。仕様の正は [AGENTS.md](../AGENTS.md)、
 > このファイルは「確定契約」「実装方針」「§4 の決定事項」「罠」の記録。§0 に完了時点の要約を置く。
+>
+> **2026-12-06 追記**: 原本 v4.0.2 で等幅を廃止し、プロポーショナル版 `PenchantManufacture CJK` v0.3.0 を追加した。
+> 等幅版 `PenchantManufacture CJK Mono` は v0.2.0 で凍結（ビルドしない）。本書の等幅契約は凍結版の記録として残す。
 
 ---
 
