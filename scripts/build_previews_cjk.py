@@ -89,7 +89,7 @@ def build_glyphset(cell: int = 52, pad: int = 24, gap: int = 7, width: int = 100
         draw = ImageDraw.Draw(sheet) if sheet else ImageDraw.Draw(Image.new("RGB", (1, 1)))
         y = pad
         if sheet:
-            draw.text((pad, y), "PenchantManufacture-CJK  /  monospaced glyph set (alpha)",
+            draw.text((pad, y), "PenchantManufacture-CJK  /  glyph set (alpha)",
                       font=title_f, fill=bp.TXT)
             draw.text((pad, y + 42),
                       f"{len(entries)} CJK glyphs  x  {len(VARIANTS)} variants "

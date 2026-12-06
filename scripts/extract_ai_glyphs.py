@@ -1,4 +1,4 @@
-"""Illustrator 原本（.ai）の CJK アートボードから等幅グリフ SVG を抽出する。
+"""Illustrator 原本（.ai）の CJK アートボードからグリフ SVG を抽出する。
 
 .ai は PDF 互換なので PyMuPDF で直接読む（Adobe コネクタ・Illustrator 不要）。
 アートボード上の配置は ``GRID`` の五十音グリッド（mm 単位）が SSOT で、
@@ -6,7 +6,7 @@
 
 出力は本家 ``extract_glyphs.py`` と同じ 512 正方 SVG（``<!-- frame -->`` 付き）:
     縦: 行上端 ↔ capHeight 661u。win 帯 [-198, 793] 上端が y=0（本家契約そのまま）
-    横: インク bbox を枠（半角 496u / 全角 992u）の中央に置く
+    横: 送り幅 = インク幅＋左右 SIDE_BEARING（metrics.cjk_advance）。インク bbox を送り幅の中央に置く
     塗り: fill-rule=evenodd（PDF 側の周り方に依存せず穴を再現。MuPDF のラスタと照合して検証）
     ファイル名: char_uniXXXX_XXXX.svg（かな・漢字は AGL 名を持たないため）
 
@@ -33,38 +33,38 @@ except ImportError:  # 古い配布名
     import fitz as pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
-AI_PATH = ROOT / "_original-fonts" / ".develop" / "f-skt penchant-manufactuer-cjk_v4.alpha1.ai"
+AI_PATH = ROOT / "_original-fonts" / ".develop" / "f-skt penchant-manufactuer-cjk_v4.0.2.ai"
 OUT_DIR = ROOT / "src" / "glyphs"
 ARTBOARD = 1                # 0 始まり。アートボード2 = CJK
 
-# ── メトリクス契約（AGENTS.md「等幅メトリクス」が正。値は scripts/metrics.py に置く） ──
+# ── メトリクス契約（AGENTS.md「メトリクス契約」が正。値は scripts/metrics.py に置く） ──
 from metrics import (  # noqa: E402
-    CAP_HEIGHT, CELL_FULL, CELL_HALF, UNITS_PER_MM, UPM, VIEWBOX, WIN_BOTTOM, WIN_TOP,
+    CAP_HEIGHT, UNITS_PER_MM, UPM, VIEWBOX, WIN_BOTTOM, WIN_TOP, cjk_advance,
 )
 
 PT_TO_MM = 25.4 / 72
-SLACK_MM = 1.5   # 格子線を左上へずらす量。手置きのズレ（い は -0.5mm、月 は -0.5mm）を吸収しつつ、
-                 # 右側・下側の断片（インク幅 ≤ 12mm）が隣セルへ落ちない範囲
+SLACK_MM = 1.5   # 格子線を左上へずらす量。手置きのズレ（た・日 は -0.5mm）を吸収しつつ、
+                 # 右側・下側の断片（インク幅 ≤ 9mm、ピッチ 10mm）が隣セルへ落ちない範囲
 
-# ── 五十音グリッド SSOT（原点 = 左上のインク左端 mm、ピッチ mm、枠幅 u、行文字列） ──
+# ── 五十音グリッド SSOT（原点 = 左上のインク左端 mm、ピッチ mm、行文字列） ──
 # 列 = 行文字列のインデックス。字を足すときは行文字列を伸ばすか行を追加する。
-GRID: tuple[tuple[str, float, float, float, float, int, tuple[str, ...]], ...] = (
-    ("hiragana", 5.35, 37.04, 15.0, 15.0, CELL_FULL, (
+GRID: tuple[tuple[str, float, float, float, float, tuple[str, ...]], ...] = (
+    ("hiragana", 5.35, 37.04, 10.0, 15.0, (
         "あいうえおかきくけこさしすせそ",
         "たちつてとなにぬねのはひふへほ",
         "まみむめもらりるれろわをん",
     )),
-    ("katakana", 5.35, 97.04, 15.0, 15.0, CELL_FULL, (
+    ("katakana", 5.35, 97.04, 10.0, 15.0, (
         "アイウエオカキクケコサシスセソ",
         "タチツテトナニヌネノハヒフヘホ",
         "マミムメモラリルレロワヲン",
     )),
-    ("halfwidth-katakana", 244.34, 97.04, 10.0, 15.0, CELL_HALF, (
+    ("halfwidth-katakana", 244.34, 97.04, 10.0, 15.0, (
         "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ",
         "ﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ",
         "ﾏﾐﾑﾒﾓﾗﾘﾙﾚﾛﾜｦﾝ",
     )),
-    ("kanji", 5.35, 177.04, 15.0, 15.0, CELL_FULL, (
+    ("kanji", 5.35, 177.04, 10.0, 15.0, (
         "日月火水木金土",
         "全年",
     )),
@@ -140,7 +140,7 @@ def _path_d(items: list, close: bool) -> str:
 
 def _locate(x_mm: float, y_mm: float) -> tuple[int, str, int, int] | None:
     """左上座標（mm）から (GRID インデックス, 文字, 行, 列) を返す。格子外なら None。"""
-    for gi, (_name, x0, y0, px, py, _cell, rows) in enumerate(GRID):
+    for gi, (_name, x0, y0, px, py, rows) in enumerate(GRID):
         col = math.floor((x_mm - x0 + SLACK_MM) / px + 1e-9)
         row = math.floor((y_mm - y0 + SLACK_MM) / py + 1e-9)
         if row < 0 or col < 0 or row >= len(rows):
@@ -154,12 +154,11 @@ def _locate(x_mm: float, y_mm: float) -> tuple[int, str, int, int] | None:
 
 
 def glyph_svg(char: str, paths: list[str], ink: tuple[float, float, float, float],
-              row_top_mm: float, cell: int) -> str:
-    """1 文字分のパス群（mm 座標）を等幅フレーム付き 512 SVG にする。"""
+              row_top_mm: float) -> tuple[str, int]:
+    """1 文字分のパス群（mm 座標）を送り幅フレーム付き 512 SVG にする。(SVG, 送り幅 u) を返す。"""
     ink_x0, _ink_y0, ink_x1, _ink_y1 = ink
     ink_w_u = (ink_x1 - ink_x0) * UNITS_PER_MM
-    if ink_w_u > cell + 0.5:
-        print(f"  WARN: {char} のインク幅 {ink_w_u:.0f}u が枠 {cell}u を超えています")
+    cell = cjk_advance(ink_w_u)
 
     scale = VIEWBOX / UPM
     tx_cell = (VIEWBOX - cell * scale) / 2           # 枠をキャンバス中央へ
@@ -187,7 +186,7 @@ def glyph_svg(char: str, paths: list[str], ink: tuple[float, float, float, float
         f"{body}"
         "  </g>\n"
         "</svg>\n"
-    )
+    ), cell
 
 
 def _verify(page: object, char: str, paths: list[str],
@@ -234,7 +233,7 @@ def extract_all(ai_path: Path = AI_PATH, out_dir: Path = OUT_DIR,
         out_dir.mkdir(parents=True, exist_ok=True)
     produced: list[Path] = []
     for (gi, row, col), ds in sorted(cells.items()):
-        name, _x0, y0, _px, py, cell, rows = GRID[gi]
+        name, _x0, y0, _px, py, rows = GRID[gi]
         char = rows[row][col] if col < len(rows[row]) else ""
         if not char:
             print(f"  WARN: {name} 行{row} 列{col} に行文字列の割り当てがありません（{len(ds)}パス）")
@@ -245,12 +244,12 @@ def extract_all(ai_path: Path = AI_PATH, out_dir: Path = OUT_DIR,
         mismatch = _verify(page, char, paths, ink)
         if mismatch > 0.0:
             print(f"  WARN: {char} の描画が原本と {mismatch:.2%} 不一致（穴・重なりを確認）")
-        svg = glyph_svg(char, paths, ink, y0 + row * py, cell)
+        svg, advance = glyph_svg(char, paths, ink, y0 + row * py)
         cp = ord(char)
         out_path = out_dir / f"char_uni{cp:04X}_{cp:04X}.svg"
         produced.append(out_path)
         tag = "DRY-RUN" if dry_run else "OK"
-        print(f"  {tag}: {out_path.name}  {char} ({name} r{row} c{col}, {len(ds)}パス, 枠{cell}u)")
+        print(f"  {tag}: {out_path.name}  {char} ({name} r{row} c{col}, {len(ds)}パス, 送り幅{advance}u)")
         if not dry_run:
             out_path.write_text(svg, encoding="utf-8")
     if stray:
@@ -264,7 +263,7 @@ def extract_all(ai_path: Path = AI_PATH, out_dir: Path = OUT_DIR,
 @click.option("--out-dir", default=str(OUT_DIR), show_default=True, help="SVG 出力ディレクトリ")
 @click.option("--dry-run", is_flag=True, help="ファイルを生成せず対象を表示")
 def main(ai_path: str, out_dir: str, dry_run: bool) -> None:
-    """Illustrator 原本の CJK アートボードを等幅グリフ SVG 化します。"""
+    """Illustrator 原本の CJK アートボードをグリフ SVG 化します。"""
     print(f"原本   : {ai_path}\n出力先 : {out_dir}\n")
     extract_all(Path(ai_path), Path(out_dir), dry_run=dry_run)
 

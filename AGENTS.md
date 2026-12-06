@@ -22,7 +22,7 @@ PenchantManufacture-CJK リポジトリ固有指示の **唯一の正（SSOT）*
 - **ローカルの作業フォルダ名は `PenchantManufacture-CJK` のまま**にする
   （`scripts/fusion/` に残る絶対パスがこのフォルダ名を前提にしているため）。
 - **製品名としての `PenchantManufacture-CJK` は改称しない**。README の見出し・LICENSE の表題・
-  SVG の `<title>`・プレビューの表記は従来どおり（フォント名 `PenchantManufacture CJK Mono` も不変）。
+  SVG の `<title>`・プレビューの表記は従来どおり（フォント名は v0.3.0 で `PenchantManufacture CJK Mono` から `PenchantManufacture CJK` へ改めた。「メトリクス契約」）。
 - clone 済みのコンピュータでは `git remote set-url origin` を新 URL に更新する
   （GitHub 側のリダイレクトは残るが、明示的に付け替える）。
 
@@ -73,23 +73,23 @@ PenchantManufacture-CJK/
 ├── _original-fonts/         ← 原本（読み取り専用、.gitignore 対象）
 │   ├── penchant-manufacture_v4.0-release/PenchantManufacture.otf ← 欧文の正
 │   └── .develop/
-│       └── f-skt penchant-manufactuer-cjk_v4.alpha1.ai   ← CJK グリフの正（アートボード2）
-├── src/glyphs/              ← 等幅グリフ SVG（欧文 409 字＋数字 `0` `⁰` `₀` の別字形 3 点 ＋ CJK。scripts/build_cjk.py が生成）
+│       └── f-skt penchant-manufactuer-cjk_v4.0.2.ai      ← CJK 作字原本（アートボード2）
+├── src/glyphs/              ← グリフ SVG（欧文 409 字＋数字 `0` `⁰` `₀` の別字形 3 点 ＋ CJK。scripts/build_cjk.py が生成）
 ├── dist/
-│   ├── fonts/PenchantManufactureCJKMono-Regular.otf  ← 等幅 OTF（scripts/build_font.py が生成・検証）
+│   ├── fonts/PenchantManufactureCJK-Regular.otf  ← プロポーショナル OTF（scripts/build_font.py が生成・検証）
 │   ├── glyphs_decal/{sumi,rust,hazard,patina,nickel,weekday}/  ← CJK デカール PNG（幅可変）
 │   └── glyphs_decal_square/{同上}/                               ← 同・正方形（Discord）
 ├── docs/
 │   ├── previews/                 ← hero.png / glyphset.png（build_cjk.py が自動生成。dist 更新時に同じコミットへ）
-│   ├── HANDOFF_PHASE2.md         ← フェーズ2（等幅 OTF）の記録：確定契約・実装方針・決定事項・罠
+│   ├── HANDOFF_PHASE2.md         ← フェーズ2（等幅 OTF、v0.3.0 で廃止）の記録：当時の契約・決定事項・罠
 │   ├── GLYPH_EXTENSION_PLAN.md   ← 和文括弧・約物の制作計画（本家 B8 から移管）
 │   ├── WEEKDAY_COLORING_PLAN.md  ← 曜日漢字の配色（decal `weekday` バリアントの正）
 │   └── glyph_aliases.json        ← 本家 extract が生成（自動生成・手編集禁止）
 ├── scripts/
 │   ├── build_cjk.py            ← 一括ビルド（latin → cjk → font → decal → weekday → previews）
-│   ├── build_font.py           ← 等幅 OTF の生成と検証（本家 CFF 複製 ＋ CJK SVG → skia-pathops）
-│   ├── metrics.py              ← 等幅メトリクス契約の定数と枠判定（SVG 抽出・OTF 生成が共用）
-│   ├── extract_ai_glyphs.py    ← .ai → 等幅 SVG（五十音グリッド `GRID` が SSOT）
+│   ├── build_font.py           ← OTF の生成と検証（本家 CFF 複製 ＋ CJK SVG → skia-pathops）
+│   ├── metrics.py              ← メトリクス契約の定数と CJK の送り幅規則（SVG 抽出・OTF 生成が共用）
+│   ├── extract_ai_glyphs.py    ← .ai → SVG（五十音グリッド `GRID` が SSOT）
 │   ├── build_previews_cjk.py   ← README 用プレビュー（本家 build_previews を再利用）
 │   ├── extract_dice_dxf.py     ← 旧経路: f3d → DXF（代替・温存）
 │   └── fusion/                 ← 旧経路: Fusion 360 用スクリプト（代替・温存）
@@ -103,51 +103,56 @@ PenchantManufacture-CJK/
 
 ---
 
-## 等幅メトリクス契約（2026-09-10 確定）
+## 作字仕様の変更（2026-12-06）
 
-本リポジトリの成果物は **等幅（半角／全角）** を契約とする。本家（プロポーショナル）との差分は
-横幅の枠だけで、縦は本家契約をそのまま継承する。
+- **原本**。`_original-fonts/.develop/f-skt penchant-manufactuer-cjk_v4.0.2.ai` のアートボード2を使用する。
+- **送り幅**。英字と字形を合わせるため、等幅を廃止し、字ごとに送り幅を設定する。
+- **主線の太さ**。全角文字は 3 mm、半角カナは 4 mm を設計値とする。
+- **基準と適用範囲**。既存の全角カタカナを作字の基準とする。全角カタカナ・半角カナは既存の輪郭と配置を保持し、作字調整の対象をひらがな・漢字に限る。
+- **ベースライン**。ひらがな・漢字の輪郭の下端を上げ、英字のベースラインに揃える。
+
+v0.3.0 で上記に合わせて「メトリクス契約」と生成手順を改めた。原本は全角・半角とも 10mm ピッチに並び、
+かな・漢字の下端が欧文のベースラインに揃っている（ビルド側で縦位置は動かさない）。
+
+---
+
+## メトリクス契約（2026-12-06 改定、v0.3.0）
+
+v0.2.0 までの等幅契約（半角 496u／全角 992u、フォント名 `PenchantManufacture CJK Mono`）は
+「作字仕様の変更」に従い廃止した。当時の経緯は `docs/HANDOFF_PHASE2.md`。
 
 | 項目 | 値 | 根拠 |
 | --- | --- | --- |
 | 単位 | 1mm = 66.1u（capHeight 661u = 欧文 .ai の大文字高 10mm） | 欧文 .ai の設計グリッド |
-| 半角枠 | **496u**（7.50mm） | win 帯 991u の半分を切り上げ |
-| 全角枠 | **992u**（15.01mm）＝半角×2 厳守 | ターミナルのセル契約 |
+| 欧文の送り幅 | 本家 OTF の advance と GPOS kern をそのまま使う | 英字と字形を合わせる |
+| CJK の送り幅 | **インク幅＋左右 30u**（`metrics.SIDE_BEARING`。約 0.45mm） | 本家の大文字 H・M の左右の余白 |
 | 縦帯 | 本家 OS/2 win 帯 **[−198, 793]** を不変で使用（枠高 991u） | 本家「配置の基準」 |
-| かな箱 | 上端 = capHeight 661u（行上端）、下端 = −198u（`y` のディセンダ）＝ 13mm | 作字側の設計 |
+| CJK の縦 | 原本の行上端 ↔ capHeight 661u。かな・漢字の下端はベースライン 0u | 作字側の設計（v4.0.2） |
+| U+3000 | 661u（`metrics.FULLWIDTH_SPACE_ADVANCE`。原本の全角ピッチ 10mm） | — |
 
-- **欧文の半角／全角判定はインク幅**（≤ 496u → 半角）。advance 幅で判定すると
-  `m w 4 # &` 等（advance 499〜534u、インク 462u）が全角落ちするため。
-  全角行きはローマ数字 `Ⅲ Ⅳ Ⅵ Ⅶ Ⅷ Ⅸ Ⅺ Ⅻ`（大小 16 字）のみ。
-- **欧文の枠内配置**: advance が枠に収まれば advance 箱を枠中央、超える字だけインク中央。
-- **CJK の枠内配置**: 縦はアートボードの行上端 ↔ 661u に固定、横はインク bbox を枠中央。
-  和文括弧（隅寄せ）が要る段階で `extract_ai_glyphs.GRID` にブロック単位のフラグを足す。
-- SVG は本家と同じ 512 正方 viewBox・`<!-- frame x=.. y=.. -->` 付き。frame の x が枠幅
-  そのものなので、本家 `generate_decal` が無改造で等幅の余白を尊重する。
+- SVG は本家と同じ 512 正方 viewBox・`<!-- frame x=.. y=.. -->` 付き。frame の x は送り幅の箱を
+  キャンバス中央に置いたもの（本家 `extract_glyphs` と同じ）。欧文 SVG は本家 extract の出力そのまま。
 - CJK の `<path>` は **`fill-rule="evenodd"`**。PyMuPDF が返す矩形（`re`）の向き情報は
   Illustrator 出力では当てにならず（ま・は・ほ と 日 で符号が矛盾）、nonzero だと穴が埋まる。
   抽出時に MuPDF が描いた原本ラスタと照合し、面で残る差があれば WARN を出す
   （`extract_ai_glyphs._verify`）。OTF 化では `build_font.cjk_outline` が skia-pathops で
   nonzero 化（向きの正規化）し、`build_font.verify` が OTF のラスタと SVG のラスタを照合する。
-- 枠を超える欧文（現行はなし。`Ⅷ ⅷ` はインク 991u で全角枠に収まる）は WARN 付きで
-  書き出し、フォント側で調整して再ビルドする。
-- 契約の数値（枠幅・win 帯・capHeight・1mm=66.1u）と欧文の枠判定（`latin_cell`）は
-  **`scripts/metrics.py` が唯一の置き場**。SVG 抽出と OTF 生成が同じ値を読む。
+- 契約の数値（win 帯・capHeight・1mm=66.1u・CJK の余白）は **`scripts/metrics.py` が唯一の置き場**。
+  SVG 抽出と OTF 生成が同じ値を読む。
 
-### 等幅 OTF（フェーズ2、2026-09-12 完了）
+### OTF（v0.3.0）
 
 | 項目 | 値 |
 | --- | --- |
-| ファイル | `dist/fonts/PenchantManufactureCJKMono-Regular.otf`（OpenType/CFF）。git 追跡 |
-| 名前 | family `PenchantManufacture CJK Mono` / style `Regular` / PS 名 `PenchantManufactureCJKMono-Regular` / version `0.2.0`（`build_font.VERSION`。字形を足したら上げる。0.2.0 で別字形と `ss01` を追加） |
-| 収録 | 本家 cmap 全部（advance 0 の `.null` `controlLF` `controlCR` は除く）＋ CJK（`src/glyphs/char_uniXXXX_XXXX.svg` 全部）＋ U+3000（992u）。`.notdef` は半角の中空矩形。別字形 3 グリフは cmap に載せない（下の「別字形」行） |
-| 欧文 | 本家 CFF の座標を丸めずに複製し、`metrics.latin_cell` の gx だけ平行移動。GPOS kern は持ち込まない（本家に GSUB は無い） |
-| 別字形 | 数字 `0` `⁰` `₀` の **numeral 形**（斜線が縁から浮く）を `zero.numeral` `zerosuperior.numeral` `zeroinferior.numeral` として収録（cmap 無し、3 字とも半角 496u）。GSUB **`ss01`**（文体セット 1、UI 名 `Numeral zero`、script `DFLT` `latn`）で既定字から切り換える。既定（feature 無効）の字形は従来どおり。対象の表は本家 `extract_glyphs.VARIANT_FONTS` が正で、字形は `.EN-original/assets/fonts/PenchantManufacture-zero-numeral.otf` から欧文と同じ規則で複製する（`build_font.variants` / `_monospaced`）。`zero` feature は「スラッシュ付きゼロ」の意味が決まっていて、どちらの字形も斜線を持つので使わない |
-| メトリクス | hhea・typo 660/−400、win 793/198、xAvgCharWidth 496、`post.isFixedPitch=1`、PANOSE proportion=9 |
-| EAW | ローマ数字 Ⅲ〜ⅻ は全角のまま。README に ambiguous width = wide 前提と明記。他の Ambiguous 字は半角 |
+| ファイル | `dist/fonts/PenchantManufactureCJK-Regular.otf`（OpenType/CFF）。git 追跡 |
+| 名前 | family `PenchantManufacture CJK` / style `Regular` / PS 名 `PenchantManufactureCJK-Regular` / version `0.3.0`（`build_font.VERSION`。字形を足したら上げる） |
+| 収録 | 本家 cmap 全部（advance 0 の `.null` `controlLF` `controlCR` は除く）＋ CJK（`src/glyphs/char_uniXXXX_XXXX.svg` 全部）＋ U+3000。`.notdef` は中空矩形。別字形 3 グリフは cmap に載せない（下の「別字形」行） |
+| 欧文 | 本家 CFF の座標と advance を丸めずに複製。GPOS（kern）も本家のまま持ち込む |
+| 別字形 | 数字 `0` `⁰` `₀` の **numeral 形**（斜線が縁から浮く）を `zero.numeral` `zerosuperior.numeral` `zeroinferior.numeral` として収録（cmap 無し、送り幅はバリアント OTF のまま）。GSUB **`ss01`**（文体セット 1、UI 名 `Numeral zero`、script `DFLT` `latn`）で既定字から切り換える。対象の表は本家 `extract_glyphs.VARIANT_FONTS` が正で、字形は `.EN-original/assets/fonts/PenchantManufacture-zero-numeral.otf` から複製する（`build_font.variants` / `_copy`）。`zero` feature は「スラッシュ付きゼロ」の意味が決まっていて、どちらの字形も斜線を持つので使わない |
+| メトリクス | hhea・typo 660/−400、win 793/198、xAvgCharWidth は実測、`post.isFixedPitch=0` |
 | 再現性 | `head.created/modified` を固定（`build_font.BUILD_TIME`）。字形を変えなければ再ビルドはバイト一致 → PNG と同じく字形変更時のみコミット |
-| 検証 | `build_font.verify`: advance ∈ {496, 992}／cmap の過不足／欧文を本家 `extract_glyphs` で再抽出して `src/glyphs` と座標一致／別字形も同じ照合に載せ、GSUB が `ss01` の 3 置換だけであること／CJK は winding ラスタで SVG と一致／「にほん」「ｺﾝﾃﾅ」の幅合計。NG があれば非 0 終了 |
-| 未採用 | GSUB `hwid`（半角カナは cmap のみ）、TTF の常時出力（`--ttf` で任意生成）、mac 名前レコード（name は Windows platform のみ） |
+| 検証 | `build_font.verify`: 欧文・別字形の advance が本家と一致／CJK の advance = インク幅＋60u（±1）／`isFixedPitch=0`／kern の対象が本家と一致／cmap の過不足／欧文を本家 `extract_glyphs` で再抽出して `src/glyphs` と frame・座標一致／GSUB が `ss01` の 3 置換だけ／CJK は winding ラスタで SVG と一致。NG があれば非 0 終了 |
+| 未採用 | TTF の常時出力（`--ttf` で任意生成）、mac 名前レコード（name は Windows platform のみ） |
 
 ---
 
@@ -172,7 +177,7 @@ PenchantManufacture-CJK/
   字を足すときは行文字列と字種表を同じコミットで更新する。
 - `ー`(U+30FC) は片仮名ブロックなのでカテゴリ 2 として扱う（記号表には入れない）。
 - 現行の収録字（かな・カタカナ・半角カタカナ・`日月火水木金土全年`）は 1・2・5 に収まる。
-- 欧文 409 字は本家由来の別系統（等幅枠へ再配置して同梱するだけ）なので、このスコープの対象外。
+- 欧文 409 字は本家由来の別系統（そのまま同梱するだけ）なので、このスコープの対象外。
 - 8 個目以降のカテゴリ（麻雀牌・将棋駒・元号など）の候補は
   [docs/GLYPH_EXTENSION_PLAN.md](docs/GLYPH_EXTENSION_PLAN.md) §4-3 に**未確定案**として並べてある。採用は都度決める。
 
@@ -180,16 +185,16 @@ PenchantManufacture-CJK/
 
 ## CJK グリフの制作フロー
 
-CJK グリフの正は **Illustrator 原本 `_original-fonts/.develop/f-skt penchant-manufactuer-cjk_v4.alpha1.ai`
-のアートボード2**。.ai は PDF 互換なので PyMuPDF で直接読む（Illustrator・Adobe コネクタ不要。
+CJK の作字原本は「作字仕様の変更」に記載する（`extract_ai_glyphs.AI_PATH` が既定値）。
+.ai の PDF 互換データを PyMuPDF で直接読む（Illustrator・Adobe コネクタ不要。
 Adobe コネクタは手動プレビュー用途に限り、ビルドには使わない）。
 
 ```
 py -3.14 scripts/build_cjk.py        # macOS: venv の python（例: ../.venv/bin/python scripts/build_cjk.py）
-  1. latin   本家 extract_glyphs.extract_all（OTF ＋ 別字形 VARIANT_FONTS）→ transform/frame を等幅枠へ書き換え
+  1. latin   本家 extract_glyphs.extract_all（OTF ＋ 別字形 VARIANT_FONTS）。本家の送り幅のまま
   2. cjk     extract_ai_glyphs.extract_all（.ai アートボード2）→ src/glyphs/char_uniXXXX_XXXX.svg
   3. font    build_font.build（本家 CFF 複製 ＋ 別字形 ＋ CJK SVG → skia-pathops、GSUB ss01）→ dist/fonts/*.otf → verify
-  4. decal   本家 generate_decal.render を CJK グリフだけに適用（5 スキーム、幅可変＋正方形）
+  4. decal   本家 generate_decal.render を CJK グリフだけに適用（5 スキーム、幅可変＋正方形）。原本から消えた字の PNG は削除
   5. weekday 日〜土 7 字を曜日配色（docs/WEEKDAY_COLORING_PLAN.md、build_cjk.WEEKDAY）で描画
   6. previews docs/previews/hero.png, glyphset.png（README 冒頭のサムネイル）
 ```
@@ -211,23 +216,24 @@ py -3.14 scripts/build_cjk.py        # macOS: venv の python（例: ../.venv/bi
   本家 `generate_decal` の出力先はモジュール定数固定なので、`build_cjk.decal` が
   render / `_save_all_sizes` / `frame_box` を直接呼んで CJK 側の `dist/` へ書く。
 - 描画一致統合（`dedupe_renders`）は CJK では行わない（同形グリフが無い）。
-- 欧文の decal PNG は本家にあるため CJK 側では生成しない（SVG のみ等幅版を持つ）。
+- 欧文の decal PNG は本家にあるため CJK 側では生成しない（SVG は OTF 検証のために持つ）。
   別字形 3 点も同じ（絵文字 PNG は本家の `n0n` `sup0n` `sub0n`）。
 - トークン定義・aiscript・Misskey zip は未着手（Misskey 登録段階で本家 `glyph_tokens` 方式に倣う）。
-- フェーズ2（等幅 OTF）は 2026-09-12 に完了。決定事項と罠は `docs/HANDOFF_PHASE2.md`。
+- フェーズ2（等幅 OTF）は 2026-09-12 に完了し、v0.3.0（2026-12-06）でプロポーショナルへ移行した。
   次はフェーズ3（Misskey zip・aiscript 対応表、収録字の拡充）。
 
 ### アートボードの配置規則（`extract_ai_glyphs.GRID` が SSOT）
 
-| ブロック | 原点(mm, 左上のインク左端) | ピッチ | 枠 | 行文字列 |
-| --- | --- | --- | --- | --- |
-| ひらがな | (5.35, 37.04) | 15×15 | 992u | `あいうえおかきくけこさしすせそ` / `たちつてとなにぬねのはひふへほ` / `まみむめもらりるれろわをん` |
-| カタカナ | (5.35, 97.04) | 15×15 | 992u | 同上のカタカナ |
-| 半角カタカナ | (244.34, 97.04) | **10**×15 | 496u | 同上（U+FF71〜） |
-| 漢字 | (5.35, 177.04) | 15×15 | 992u | `日月火水木金土` / `全年` |
+| ブロック | 原点(mm, 左上のインク左端) | ピッチ（横×縦 mm） | 行文字列 |
+| --- | --- | --- | --- |
+| ひらがな | (5.35, 37.04) | 10×15 | `あいうえおかきくけこさしすせそ` / `たちつてとなにぬねのはひふへほ` / `まみむめもらりるれろわをん` |
+| カタカナ | (5.35, 97.04) | 10×15 | 同上のカタカナ |
+| 半角カタカナ | (244.34, 97.04) | 10×15 | 同上（U+FF71〜） |
+| 漢字 | (5.35, 177.04) | 10×15 | `日月火水木金土` / `全年` |
 
+- v4.0.2 で全角の横ピッチが 15mm から 10mm に詰まった（送り幅は原本の位置ではなくインク幅から決める）。
 - 各パスは左上座標から `floor((座標 − 原点 + 1.5mm) / ピッチ)` でセルへ割り当てる
-  （手置きのズレ ±1mm を吸収、インク幅 ≤ 12mm が前提）。行文字列のインデックスが列。
+  （手置きのズレ ±1mm を吸収、インク幅 ≤ 9mm が前提）。行文字列のインデックスが列。
 - 字を足すときは **行文字列を伸ばすか行を追加**する。や行・小書き・濁点は追加時にブロック調整。
   足せるのは「収録スコープ」の 7 カテゴリに分類できる字だけ（表外の字は import 時に落ちる）。
 - 行文字列に無い列にパスがあると WARN、グリッド外のパスは無視して件数を報告する。
@@ -257,7 +263,7 @@ py -3.14 scripts/build_cjk.py        # macOS: venv の python（例: ../.venv/bi
 - `.EN-original/`（サブモジュール）内ファイルの変更・削除
 - `_original-fonts/` 内ファイルの変更・削除
 - `src/glyphs/` `dist/` への直接ファイル配置（`scripts/build_cjk.py` / `build_font.py` 経由のみ）
-- 等幅枠（496u / 992u）・win 帯・`GRID` の原点／ピッチを断りなく変えること（登録済み絵文字の再アップロードを招く）
+- CJK の送り幅規則（`metrics.SIDE_BEARING`）・win 帯・`GRID` の原点／ピッチを断りなく変えること（登録済み絵文字の再アップロードを招く）
 - フォント名（family / PS 名）・`unitsPerEm`・縦メトリクス・`ss01` の意味（数字 0 の numeral 形）を断りなく変えること
   （インストール済みフォントの差し替えや、利用側の feature 設定の修正を招く）
 - 「収録スコープ」の 7 カテゴリ外の字を `GRID` の行文字列へ足すこと
