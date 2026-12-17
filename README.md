@@ -1,16 +1,17 @@
 # PenchantManufacture-CJK
 
-![PenchantManufacture-CJK プレビュー（曜日配色・かな・カタカナ・半角カナの工業デカール）](docs/previews/hero.png)
+![PenchantManufacture-CJK プレビュー（曜日配色・かな・カタカナ・半角カナの工業烙印）](docs/previews/hero.png)
 
 **RadianN_kswg / ラジアン（柏木主税）による独自フォント PenchantManufacture** の
 **CJK（かな／カタカナ／漢字）対応版** を制作するリポジトリです。
 本家 [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets)
 をサブモジュール `.EN-original/` として取り込み、その設計思想・命名規則・ビルドフロー・
-工業デカール作風をそのまま継承しつつ、欧文と字形・ベースラインを揃えた
+工業烙印の作風をそのまま継承しつつ、欧文と字形・ベースラインを揃えた
 **プロポーショナル（字ごとに送り幅を持つ）の和文グリフ**を追加します。
 
 想定用途は **アプリ・ドキュメント・Web へのフォント埋め込み**と、
 本家同様の **SNS カスタム絵文字**（Discord・Misskey）です。
+本家と同じく**工業・情報工学向け**の書体として、技術文書や装置表示に添える和文表記での利用を想定しています。
 
 > **著作権者**: RadianN_kswg / ラジアン（柏木主税）
 > **ライセンス**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)（本家と同一・由来を問わず一律）
@@ -42,13 +43,14 @@ OpenType の文体セット **`ss01`** を有効にすると 3 字とも切り�
 | WezTerm | `harfbuzz_features = { 'ss01' }` |
 | Illustrator ほか | OpenType パネルの「スタイルセット 1」 |
 
-### 収録グリフ一覧（工業デカール）
+### 収録グリフ一覧（工業烙印）
 
-かな・カタカナ・半角カタカナ・漢字を、本家と同じ 5 種の工業デカール
+かな・カタカナ・半角カタカナ・漢字を、製品に打たれた烙印（焼き印・刻印）をモチーフにした、
+本家と同じ 5 種の工業烙印
 （sumi / patina / nickel / rust / hazard）で収録し、曜日漢字 7 字には
 専用の曜日配色バリアント `weekday` を加えています。
 
-![PenchantManufacture-CJK 収録グリフ一覧（Unicode ブロック別・工業デカール 5 バリアント＋曜日配色）](docs/previews/glyphset.png)
+![PenchantManufacture-CJK 収録グリフ一覧（Unicode ブロック別・工業烙印 5 バリアント＋曜日配色）](docs/previews/glyphset.png)
 
 ---
 
@@ -112,8 +114,8 @@ PenchantManufacture-CJK/
 │   └── glyphs/                       # グリフ SVG（欧文 409 ＋ 別字形 3 ＋ CJK 80、512 正方・配置フレーム付き）
 ├── dist/
 │   ├── fonts/                        # OTF: PenchantManufactureCJK-Regular.otf（build_font.py が生成）／ 等幅版 CJKMono（凍結）
-│   ├── glyphs_decal/{variant}/       # CJK 工業デカール 幅可変PNG（Misskey向け・マスター）
-│   └── glyphs_decal_square/{variant}/ # CJK 工業デカール 正方形PNG（Discord向け）
+│   ├── glyphs_decal/{variant}/       # CJK 工業烙印 幅可変PNG（Misskey向け・マスター）
+│   └── glyphs_decal_square/{variant}/ # CJK 工業烙印 正方形PNG（Discord向け）
 ├── scripts/
 │   ├── build_cjk.py                  # 一括ビルド（latin → cjk → font → decal → weekday → previews）
 │   ├── build_font.py                 # OTF の生成と検証（本家 CFF 複製 ＋ CJK SVG → skia-pathops）
@@ -225,7 +227,7 @@ Misskey 一括インポート zip・文字列コンバーター（aiscript）の
 
 ## ロードマップ
 
-1. **フェーズ1（完了・alpha）** — 等幅グリフ SVG と CJK 工業デカール PNG の生成環境
+1. **フェーズ1（完了・alpha）** — 等幅グリフ SVG と CJK 工業烙印 PNG の生成環境
 2. **フェーズ2（完了・v0.1.0）** — 等幅 OTF の生成環境（`scripts/build_font.py`）。
    経緯と設計判断: [docs/HANDOFF_PHASE2.md](docs/HANDOFF_PHASE2.md)。
    v0.2.0（2026-11-16）で数字 `0` `⁰` `₀` の numeral 形を `ss01` として追加
